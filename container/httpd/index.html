@@ -1,9 +1,13 @@
 <html lang="en">
     <body>
-    You have successfully accessed this page.
+    <p>You have successfully accessed this page.</p>
+    <p>user role: tbrown, jdoe, jadams, jsmith.</p>
+    <p>admin role: tbrown, jdoe</p>
+    <p>All passwords are "password".</p>
 
     <p><a href="http://localhost:8080/">Try non-ssl</a></p>
     <p><a href="https://localhost:8443/">Try ssl</a></p>
-    <p><a href="https://localhost:8443/oidcdump">Try oidcdump</a></p>
+    <p><a href="https://localhost:8443/oidcdump">Try oidcdump</a> (admins only)</p>
+    <p><a href="https://localhost:8443/oidc/redirect_uri?logout=https://localhost:8443/">Logout</a></p>
     </body>
 </html>
