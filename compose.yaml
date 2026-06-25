@@ -7,14 +7,12 @@ services:
       - "8080:80"
       - "8443:443"
 #    environment:
-#      KEYCLOAK_REALM: 'test-realm'
-#      KEYCLOAK_RESOURCE: 'httpd-test'
-#      KEYCLOAK_SECRET: 'yHi6W2raPmLvPXoxqMA7VWbLAA2WN0eB'
-#      KEYCLOAK_SECRET: 'yHi6W2raPmLvPXoxqMA7VWbLAA2WN0e1'
-#      KEYCLOAK_FRONTEND_SERVER_URL: 'http://localhost:8081/auth'
-#      KEYCLOAK_BACKEND_SERVER_URL: 'http://keycloak:8080/auth'
+       # HTTPD OIDC uses these values hard-coded
+       # KEYCLOAK_REALM: 'test-realm'
+       # KEYCLOAK_RESOURCE: 'httpd'
+       # KEYCLOAK_SECRET: 'yHi6W2raPmLvPXoxqMA7VWbLAA2WN0eB'
   keycloak:
-    image: jeffersonlab/keycloak:2.6.0
+    image: jeffersonlab/keycloak:2.7.0
     hostname: keycloak
     ports:
       - "8081:8080"
@@ -28,5 +26,6 @@ services:
       KC_CLIENT_NAME: httpd
       KC_RESOURCE: httpd
       KC_REDIRECT_URIS: '["https://localhost:8443/*"]'
+      KC_UPDATE_CLIENT_ROLES_MAPPER: 'true'
     volumes:
       - ./container/keycloak/99_init.d/:/container-entrypoint-initdb.d/99_init.d/
