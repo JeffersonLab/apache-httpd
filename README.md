@@ -16,7 +16,7 @@ The most important detail for this project is that mod_auth_oidc does not
 support the use of role information in the Keycloak-provided access token.
 Special mapper rules need to be introduced at either the client or realm
 level that place role claims in the ID tokens or userinfo endpoint.  A new
-client role mapper feature was introduced in jeffersonla/keycloak:2.7.0
+client role mapper feature was introduced in jeffersonlab/keycloak:2.7.0
 that uses the `KC_UPDATE_CLIENT_ROLES_MAPPER='true'` environment variable
 as a trigger that handles this for a specific client.
 
